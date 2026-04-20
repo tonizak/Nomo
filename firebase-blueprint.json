@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "product": {
+      "title": "Product",
+      "description": "Product sold on Nomō",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "image": { "type": "string" },
+        "featuresEn": { "type": "array" },
+        "featuresAr": { "type": "array" }
+      },
+      "required": ["id", "nameEn", "nameAr", "price", "image"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Customer order",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "fullName": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "governorate": { "type": "string" },
+            "city": { "type": "string" },
+            "address": { "type": "string" }
+          }
+        },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "review": {
+      "title": "Review",
+      "description": "Customer review",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "condition": { "type": "string" },
+        "rating": { "type": "number" },
+        "text": { "type": "string" },
+        "date": { "type": "string" }
+      }
+    },
+    "contact_submission": {
+      "title": "Contact Submission",
+      "description": "Form submission from contact page",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "blog_post": {
+      "title": "Blog Post",
+      "description": "Educational article",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "contentEn": { "type": "string" },
+        "contentAr": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "product",
+      "description": "Product catalog"
+    },
+    "orders": {
+      "schema": "order",
+      "description": "Customer orders"
+    },
+    "reviews": {
+      "schema": "review",
+      "description": "Product reviews"
+    },
+    "contact_submissions": {
+      "schema": "contact_submission",
+      "description": "Messages from users"
+    },
+    "blog_posts": {
+      "schema": "blog_post",
+      "description": "Bilingual articles"
+    }
+  }
+}
